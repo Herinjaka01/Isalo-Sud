@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
-import heroImg from "@/assets/hero-isalo.jpg";
+import heroImg from "@/assets/hero-isalo.webp";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/contexts/LanguageContext";
+import { Link } from "react-router-dom";
 
 const Index = () => {
   const { t, lang } = useLang();
@@ -12,6 +12,7 @@ const Index = () => {
           src={heroImg}
           alt="Canyons de l'Isalo Sud à Madagascar au coucher du soleil"
           className="absolute inset-0 w-full h-full object-cover"
+          loading="lazy" 
           width={1920}
           height={1080}
         />

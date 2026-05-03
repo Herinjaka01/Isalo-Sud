@@ -1,4 +1,4 @@
-import villageImg from "@/assets/andohanilakaka.jpeg";
+import villageImg from "@/assets/andohanilakaka.webp";
 import { useLang } from "@/contexts/LanguageContext";
 
 const Projet = () => {
