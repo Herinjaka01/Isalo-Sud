@@ -1,11 +1,11 @@
-import ampandramitsivalanaImg from "@/assets/ampandramitsivalana.jpg";
-import ampasikiraImg from "@/assets/ampasikira.png";
-import ampasimamitakaImg from "@/assets/ampasimamitaka.jpg";
-import idaotyImg from "@/assets/idaoty.jpg";
-import MangatokanaImg from "@/assets/Mangatokana.jpg";
-import manombobeImg from "@/assets/manombobe.jpg";
-import mavoilaImg from "@/assets/mavoila.jpg";
-import sakavatoyImg from "@/assets/sakavatoy.jpg";
+import ampandramitsivalanaImg from "@/assets/ampandramitsivalana.webp";
+import ampasikiraImg from "@/assets/ampasikira.webp";
+import ampasimamitakaImg from "@/assets/ampasimamitaka.webp";
+import idaotyImg from "@/assets/idaoty.webp";
+import MangatokanaImg from "@/assets/mangatokana.webp";
+import manombobeImg from "@/assets/manombobe.webp";
+import mavoilaImg from "@/assets/mavoila.webp";
+import sakavatoyImg from "@/assets/sakavatoy.webp";
 
 export type CircuitDay = { day: string; text: string };
 
