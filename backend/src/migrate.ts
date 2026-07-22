@@ -42,6 +42,7 @@ async function migrate() {
       DROP TABLE IF EXISTS ebooks CASCADE;
       DROP TABLE IF EXISTS users CASCADE;
       DROP TABLE IF EXISTS user_roles CASCADE;
+      DROP TABLE IF EXISTS settings CASCADE;
       DROP TYPE IF EXISTS moderation_status CASCADE;
       DROP TYPE IF EXISTS app_role CASCADE;
     `);
@@ -69,9 +70,22 @@ async function migrate() {
         message TEXT NOT NULL,
         rating SMALLINT CHECK (rating >= 1 AND rating <= 5),
         photo_url TEXT,
+        has_tipped BOOLEAN NOT NULL DEFAULT false,
+        tip_phone VARCHAR(30),
+        tip_screenshot_url TEXT,
         status moderation_status NOT NULL DEFAULT 'pending',
         created_at TIMESTAMPTZ NOT NULL DEFAULT now()
       );
+
+      -- Settings table (key-value store for admin config)
+      CREATE TABLE settings (
+        key VARCHAR(100) PRIMARY KEY,
+        value TEXT NOT NULL
+      );
+
+      -- Default tip phone numbers
+      INSERT INTO settings (key, value) VALUES ('tip_phone_telma', '0386357173');
+      INSERT INTO settings (key, value) VALUES ('tip_phone_airtel', '0333251988');
 
       -- Guides table
       CREATE TABLE guides (

@@ -1,5 +1,6 @@
 import { useLang } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
+import signatureImg from "@/assets/message/Image1.png";
 
 const Contact = () => {
   const { t } = useLang();
@@ -49,13 +50,15 @@ const Contact = () => {
       <Link
         to="/admin"
         aria-label="Espace admin — Signature PDG"
-        className="group inline-flex flex-col items-center gap-1 px-6 py-3 border border-primary-foreground/20 hover:border-ochre hover:bg-ochre/5 transition"
+        className="group inline-flex flex-col items-center gap-2 px-6 py-4 border border-primary-foreground/20 hover:border-ochre hover:bg-ochre/5 transition"
       >
-        <span className="text-[10px] uppercase tracking-[0.3em] text-primary-foreground/50 group-hover:text-ochre transition">
-          {t.contact.signature}
-        </span>
-        <span className="font-display italic text-xl text-primary-foreground/80 group-hover:text-ochre transition">
-          {t.contact.pdg}
+        <img
+          src={signatureImg}
+          alt="Signature de la PDG"
+          className="h-16 md:h-20 w-auto object-contain invert opacity-80 group-hover:opacity-100 transition"
+        />
+        <span className="font-display text-sm text-primary-foreground/60 group-hover:text-ochre transition whitespace-nowrap">
+          Marie Jacqueline RAHAJAMALALA
         </span>
       </Link>
     </div>

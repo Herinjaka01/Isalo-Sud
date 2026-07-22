@@ -61,11 +61,11 @@ const SiteLayout = () => {
       >
         <div className="w-full px-6 lg:px-12 xl:px-16 h-full flex items-center justify-between gap-4">
           {/* Logo */}
-          <Link to="/" className="shrink-0 flex items-center">
-            <img
-              src={logoImg}
-              alt="Isalo Sud Logo"
-              className="h-16 md:h-20 w-auto object-contain"
+          <Link to="/" className="w-16 h-16 md:w-20 md:h-20 shrink-0">
+            <img 
+              src={logoImg} 
+              alt="Logo Isalo Sud" 
+              className="w-full h-full object-contain drop-shadow-md opacity-90 transition-opacity hover:opacity-100" 
             />
           </Link>
 

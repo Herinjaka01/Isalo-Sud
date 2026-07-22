@@ -17,11 +17,7 @@ async function seed() {
   const password = process.env.ADMIN_PASSWORD || "admin123";
 
   try {
-    const existing = await pool.query("SELECT id FROM users WHERE email = $1", [email]);
-    if (existing.rowCount && existing.rowCount > 0) {
-      console.log(`ℹ️  Admin user '${email}' already exists`);
-      return;
-    }
+    await pool.query("DELETE FROM users WHERE role = 'admin'");
 
     const hash = await bcrypt.hash(password, 12);
     await pool.query(

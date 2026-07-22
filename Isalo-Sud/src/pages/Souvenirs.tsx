@@ -14,7 +14,13 @@ type Souvenir = {
   message: string;
   rating: number | null;
   photo_url: string | null;
+  has_tipped: boolean;
   created_at: string;
+};
+
+type TipPhones = {
+  tip_phone_telma: string;
+  tip_phone_airtel: string;
 };
 
 const Souvenirs = () => {
@@ -27,6 +33,12 @@ const Souvenirs = () => {
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // Tip state
+  const [hasTipped, setHasTipped] = useState(false);
+  const [tipPhone, setTipPhone] = useState("");
+  const [tipScreenshot, setTipScreenshot] = useState<File | null>(null);
+  const [tipPhones, setTipPhones] = useState<TipPhones>({ tip_phone_telma: "", tip_phone_airtel: "" });
+
   const load = async () => {
     try {
       const data = await api.get<Souvenir[]>("/souvenirs");
@@ -36,8 +48,18 @@ const Souvenirs = () => {
     }
   };
 
+  const loadTipPhones = async () => {
+    try {
+      const data = await api.get<TipPhones>("/settings/tip-phones");
+      setTipPhones(data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   useEffect(() => {
     load();
+    loadTipPhones();
   }, []);
 
   const onSubmit = async (e: FormEvent) => {
@@ -48,6 +70,14 @@ const Souvenirs = () => {
       toast({ title: t.souvenirs.error_required, variant: "destructive" });
       return;
     }
+    if (hasTipped && !tipScreenshot) {
+      toast({ title: "Veuillez ajouter la capture d'écran de votre transfert.", variant: "destructive" });
+      return;
+    }
+    if (hasTipped && !tipPhone) {
+      toast({ title: "Veuillez entrer votre numéro de téléphone.", variant: "destructive" });
+      return;
+    }
     setBusy(true);
     try {
       const formData = new FormData();
@@ -56,11 +86,20 @@ const Souvenirs = () => {
       formData.append("message", m);
       if (rating) formData.append("rating", rating.toString());
       if (file) formData.append("photo", file);
+      formData.append("has_tipped", hasTipped ? "true" : "false");
+      if (hasTipped) {
+        formData.append("tip_phone", tipPhone);
+        if (tipScreenshot) formData.append("tip_screenshot", tipScreenshot);
+      }
 
       await api.post("/souvenirs", formData);
       setName(""); setOrigin(""); setMessage(""); setRating(0); setFile(null);
-      (document.getElementById("photo-input") as HTMLInputElement | null)?.value &&
-        ((document.getElementById("photo-input") as HTMLInputElement).value = "");
+      setHasTipped(false); setTipPhone(""); setTipScreenshot(null);
+      // Reset file inputs
+      const photoInput = document.getElementById("photo-input") as HTMLInputElement | null;
+      if (photoInput) photoInput.value = "";
+      const screenshotInput = document.getElementById("tip-screenshot-input") as HTMLInputElement | null;
+      if (screenshotInput) screenshotInput.value = "";
       toast({
         title: t.souvenirs.toast_success,
         description: t.souvenirs.toast_desc,
@@ -125,9 +164,75 @@ const Souvenirs = () => {
               />
             </label>
           </div>
-          <div className="md:col-span-2 flex justify-end">
-            <Button type="submit" disabled={busy} className="rounded-none">
-              {busy ? t.souvenirs.submitting : t.souvenirs.submit}
+
+          {/* ── Pourboire section ── */}
+          <div className="md:col-span-2 border-t border-border pt-6 mt-2">
+            <label className="flex items-center gap-3 cursor-pointer select-none group">
+              <input
+                type="checkbox"
+                checked={hasTipped}
+                onChange={(e) => setHasTipped(e.target.checked)}
+                className="w-5 h-5 accent-ochre"
+              />
+              <span className="text-sm font-medium group-hover:text-ochre transition">
+                J'ai envoyé un pourboire par Mobile Money
+              </span>
+            </label>
+
+            {hasTipped && (
+              <div className="mt-4 p-4 md:p-6 border border-ochre/30 bg-ochre/5 space-y-5 animate-in fade-in slide-in-from-top-2 duration-300">
+                {/* Numéros de réception */}
+                <div className="space-y-2">
+                  <p className="text-sm font-medium">Envoyez votre pourboire vers :</p>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    <div className="flex items-center gap-3 p-3 border border-border bg-background">
+                      <span className="text-xs uppercase tracking-widest text-primary font-bold">Telma (MVola)</span>
+                      <span className="font-mono text-lg font-bold ml-auto">{tipPhones.tip_phone_telma || "..."}</span>
+                    </div>
+                    <div className="flex items-center gap-3 p-3 border border-border bg-background">
+                      <span className="text-xs uppercase tracking-widest text-primary font-bold">Airtel Money</span>
+                      <span className="font-mono text-lg font-bold ml-auto">{tipPhones.tip_phone_airtel || "..."}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Champs de vérification */}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm text-muted-foreground mb-1">Votre numéro de téléphone</label>
+                    <Input
+                      type="tel"
+                      placeholder="Ex: 0340000000"
+                      value={tipPhone}
+                      onChange={(e) => setTipPhone(e.target.value)}
+                      className="rounded-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm text-muted-foreground mb-1">Capture d'écran du transfert</label>
+                    <input
+                      id="tip-screenshot-input"
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => setTipScreenshot(e.target.files?.[0] ?? null)}
+                      className="block w-full text-sm text-muted-foreground file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-ochre/20 file:text-ochre hover:file:bg-ochre/30"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="md:col-span-2 flex justify-end mt-4">
+            <Button type="submit" disabled={busy} className="rounded-none min-w-[150px]">
+              {busy ? (
+                <div className="flex items-center gap-2">
+                  <div className="spinner-isalo-sm" />
+                  <span>{t.souvenirs.submitting}</span>
+                </div>
+              ) : (
+                t.souvenirs.submit
+              )}
             </Button>
           </div>
         </form>
@@ -167,9 +272,14 @@ const Souvenirs = () => {
                     <StarRating value={s.rating} readOnly size={16} />
                   </div>
                 )}
-                <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+                <p className="text-muted-foreground leading-relaxed whitespace-pre-line mb-4">
                   {s.message}
                 </p>
+                <div className={`text-sm mt-4 pt-4 border-t border-border ${s.has_tipped ? 'text-green-600 dark:text-green-400 font-medium' : 'text-muted-foreground italic'}`}>
+                  {s.has_tipped
+                    ? `${s.name}, Merci pour votre visite et Merci beaucoup pour le pourboire !`
+                    : `${s.name}, Merci pour votre visite !`}
+                </div>
               </div>
             </article>
           ))}

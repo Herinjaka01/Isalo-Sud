@@ -15,6 +15,7 @@ export type Circuit = {
   tag: string;
   desc: string;
   img: string;
+  imageKey: string;
   duration?: string;
   intro?: string;
   days?: CircuitDay[];
@@ -27,6 +28,7 @@ export const circuits: Circuit[] = [
     tag: "Patrimoine",
     desc: "Musée et ancienne mine de saphirs, mémoire vivante de la ruée vers la pierre bleue.",
     img: MangatokanaImg,
+    imageKey: "mangatokana",
     intro: "Visite du musée et de l'ancienne mine de saphirs, témoins de la ruée vers la pierre bleue qui a marqué l'histoire récente du Sud malgache.",
   },
   {
@@ -35,6 +37,7 @@ export const circuits: Circuit[] = [
     tag: "Mine",
     desc: "Mine de saphirs à exploitation à ciel ouvert. Plongée au cœur d'un savoir-faire local.",
     img: ampandramitsivalanaImg,
+    imageKey: "ampandramitsivalana",
     intro: "Découverte d'une mine de saphirs à exploitation à ciel ouvert. Échanges avec les mineurs et démonstration du tamisage.",
   },
   {
@@ -43,6 +46,7 @@ export const circuits: Circuit[] = [
     tag: "Découverte",
     desc: "Gisements de saphirs et tamisage de remblais. Tentez votre chance dans la terre rouge.",
     img: manombobeImg,
+    imageKey: "manombobe",
     intro: "Gisements de saphirs et initiation au tamisage de remblais. Tentez votre chance dans la terre rouge du grand sud.",
   },
   {
@@ -51,6 +55,7 @@ export const circuits: Circuit[] = [
     tag: "Culture",
     desc: "Évènements culturels sur un grand banc de sable : danses, lutte traditionnelle Ringa, panorama 360°.",
     img: idaotyImg,
+    imageKey: "idaoty",
     intro: "Grand banc de sable transformé en scène culturelle : danses, lutte traditionnelle Ringa et panorama à 360° sur les massifs.",
   },
   {
@@ -59,6 +64,7 @@ export const circuits: Circuit[] = [
     tag: "Coucher de soleil",
     desc: "L'Horizon de l'Isalo Sud. Lémurs sauvages, canyons secs et un coucher de soleil incroyable.",
     img: ampasikiraImg,
+    imageKey: "ampasikira",
     intro: "Le belvédère de l'Isalo Sud. Lémurs sauvages, canyons secs et un coucher de soleil parmi les plus beaux du pays.",
   },
   {
@@ -67,6 +73,7 @@ export const circuits: Circuit[] = [
     tag: "Aventure · 4J/3N",
     desc: "Randonnées dans des canyons inondés et secs, escalade, kayak, bivouacs au bord du fleuve.",
     img: mavoilaImg,
+    imageKey: "mavoila",
     duration: "4J / 3N",
     intro:
       "Depuis 2021, nous arpentons le site de Mavoila, à 18 km d'Andohanilakaka. Canyons secs et inondés, oasis, escalades, kayak sur les méandres, bivouacs sur banc de sable et nuitées chez l'habitant.",
@@ -83,6 +90,7 @@ export const circuits: Circuit[] = [
     tag: "Sacré",
     desc: "Lieu de cultes aux ancêtres, gardé par des crocodiles sacrés. Rite et mystère.",
     img: ampasimamitakaImg,
+    imageKey: "ampasimamitaka",
     intro: "Lieu de cultes aux ancêtres, gardé par des crocodiles sacrés. Rite, mystère et transmission orale.",
   },
   {
@@ -91,6 +99,7 @@ export const circuits: Circuit[] = [
     tag: "Nature",
     desc: "Roussettes sauvages, cascade et piscine naturelle. Une oasis cachée du grand sud.",
     img: sakavatoyImg,
+    imageKey: "sakavatoy",
     intro: "Roussettes sauvages, cascade et piscine naturelle. Une oasis cachée à découvrir en demi-journée.",
   },
 ];

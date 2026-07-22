@@ -13,7 +13,7 @@ export function useAuth() {
   const [loading, setLoading] = useState(true);
 
   const checkAuth = useCallback(async () => {
-    const token = localStorage.getItem("auth_token");
+    const token = sessionStorage.getItem("auth_token");
     if (!token) {
       setUser(null);
       setIsAdmin(false);
@@ -39,7 +39,7 @@ export function useAuth() {
     checkAuth();
   }, [checkAuth]);
 
-  const login = async (email: string, password: string) => {
+  const login = useCallback(async (email: string, password: string) => {
     const data = await api.post<{ token: string; user: User }>("/auth/login", {
       email,
       password,
@@ -48,13 +48,13 @@ export function useAuth() {
     setUser(data.user);
     setIsAdmin(data.user.role === "admin");
     return data.user;
-  };
+  }, []);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     clearToken();
     setUser(null);
     setIsAdmin(false);
-  };
+  }, []);
 
   return { user, isAdmin, loading, login, logout, session: user };
 }

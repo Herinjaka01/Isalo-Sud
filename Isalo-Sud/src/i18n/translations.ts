@@ -4,7 +4,7 @@ export const translations = {
   fr: {
     nav: {
       home: "Accueil",
-      project: "Le projet",
+      project: "Message",
       circuits: "Circuits",
       souvenirs: "Souvenirs",
       guides: "Guides",
@@ -37,26 +37,25 @@ export const translations = {
       cta_contact: "Nous contacter",
     },
     project: {
-      hero_tag: "Mot de la Dame",
-      hero_title: "Quinze années à\ncreuser un rêve\ndans la terre rouge.",
-      pdg_title: "La PDG",
-      pdg_date: "Andohanilakaka — Janvier 2026",
-      p1_start: "Le projet ",
-      p1_mid: "ISALO SUD",
-      p1_end: " est un site touristique situé non loin de la Route Nationale n°7 cap vers Tuléar, dans le chef-lieu d'Andohanilakaka, à la limite de deux communes et sur sept Fokontany.",
-      p2_start: "Il est né d'une volonté simple : ",
-      p2_mid: "inciter la population locale à protéger son environnement",
-      p2_end: " et offrir des emplois aux jeunes, aux femmes et aux mères — guides, hôteliers, artisans, chauffeurs, restaurateurs.",
-      p3: "J'ai commencé fin 2010. Préparation des documents au Fokontany, à la Commune, aux Ministères et à l'O.N.E. Études d'impact, repérages, formation de jeunes volontaires guides. Voitures, taxis-motos, charrettes, à pied, parfois à quatre pattes. La fatigue, physique et mentale, fut considérable. Mais nous y sommes.",
-      
-      info_tag: "Bon à savoir",
-      info_title: "La ville où\nle saphir\nchange de main.",
-      info_p1_start: "À ",
-      info_p1_mid: "Andohanilakaka",
-      info_p1_end: ", on croise quotidiennement petits et grands marchands de saphirs. Une journée inoubliable dans cette ville de business.",
-      info_p2_start: "À ",
-      info_p2_mid: "Ilakakabe",
-      info_p2_end: ", les mardis et jeudis, le marché bat son plein : couleurs, foule, bains de vie. L'immersion villageoise au plus près."
+      title: "MOT DE LA DAME",
+      date: "ANDOHANILAKAKA, le 7 janvier 2026",
+      subtitle: "PROJET ISALO SUD",
+      greeting: "Mesdames et Messieurs et chers tous visiteurs de Madagascar.",
+      p1: "Le projet ISALO SUD est un site touristique situé non loin de la Route Nationale n° 7 cap vers Tuléar situé exactement dans un chef-lieu d’Andohanilakaka.",
+      p2: "ISALO SUD se trouve dans les limitrophes de 2 communes ; Andohanilaka et Ilakaka be, et dans 7 Fokontany (Quartiers), sur une superficie de 1 450 hectares et comprend 8 circuits offrant de nombreuses attractions touristiques.",
+      goal_title: "Le projet ISALO SUD a été créé dans le but de :",
+      goal_1: "- Inciter la population locale à s'investir pleinement dans la protection de l'environnement.",
+      goal_2: "- Offrir des emplois à la population locale, notamment aux jeunes (des milliers d'entre eux ont obtenu leur baccalauréat depuis l'année 2000 dans les 2 Communes), ainsi qu'aux femmes et aux Mères qui s'occupent de leurs enfants, et à toutes les personnes intéressées par ce projet touristique (Guides, Hôtels, Restaurants, Artisans, Loueurs de voitures, Chauffeurs de taxi, etc.).",
+      history_1: "J'ai moi-même commencé à travailler sur ce projet fin d'année 2010, mais malheureusement, son ouverture officielle n'est prévue qu'en 2026. Ce retard s'explique par de multiples raisons : financières, matérielles et techniques.",
+      history_2: "Au cours des 15 années où j'ai géré ce projet, j'ai surmonté de nombreux obstacles, notamment des contraintes financières. J'ai néanmoins tout mis en œuvre pour qu'il voit le jour. Il y a eu :",
+      obstacle_1: "- La préparation de tous les documents Gouvernementaux auprès de Fokontany, de la Commune, de tous les Ministères concernés et de l'O.N.E (Office national de l'environnement), ainsi que du Ministère du Tourisme de Madagascar. Une étude d'impact a été réalisée à Fokontany et dans toutes les villes impliquées dans le projet.",
+      obstacle_2: "- J'ai visité tous ces lieux (Educs tours) afin de découvrir par moi-même les attractions et les particularités qui les rendent uniques au monde. Nous avons emmené des photographes et des vidéastes, des formateurs et des jeunes volontaires pour ceux qui aimeraient devenir Guides touristiques.",
+      obstacle_3: "- Nous avons exploré toutes les solutions possibles pour mener à bien ce projet : location de voiture, taxis-motos, taxis-vélos, déplacements en charrette, à pied, parfois même à quatre pattes, et collaboration avec les populations locales et les autochtones.",
+      obstacle_4: "- La fatigue physique et mentale a été considérable.",
+      conclusion_1: "Grâce à Dieu, tout s'est déroulé en toute sécurité.",
+      conclusion_2: "Le 27 mars 2026, le site touristique d'ISALO SUD ouvrira ses portes à tous les touristes du monde entier. « NOUS VOUS INVITONS A VENIR VISITER CE SITE EXCEPTIONNEL ».",
+      pdg: "La PDG",
+      name: "Marie Jacqueline RAHAJAMALALA"
     },
     circuits: {
       tag: "Nos offres",
@@ -141,7 +140,7 @@ export const translations = {
   en: {
     nav: {
       home: "Home",
-      project: "The Project",
+      project: "Message",
       circuits: "Circuits",
       souvenirs: "Memories",
       guides: "Guides",
@@ -174,26 +173,26 @@ export const translations = {
       cta_contact: "Contact us",
     },
     project: {
-      hero_tag: "Word from the Lady",
-      hero_title: "Fifteen years\ndigging a dream\nin the red earth.",
-      pdg_title: "The CEO",
-      pdg_date: "Andohanilakaka — January 2026",
-      p1_start: "The ",
-      p1_mid: "ISALO SUD",
-      p1_end: " project is a tourist site located near National Road 7 heading towards Tulear, in the town of Andohanilakaka, bordering two municipalities and seven Fokontany.",
-      p2_start: "It was born from a simple desire: ",
-      p2_mid: "to encourage the local population to protect their environment",
-      p2_end: " and provide jobs for young people, women and mothers — guides, hoteliers, artisans, drivers, restaurateurs.",
-      p3: "I started in late 2010. Preparing documents for the Fokontany, the Municipality, the Ministries and the O.N.E. Impact studies, scouting, training young volunteer guides. Cars, moto-taxis, carts, on foot, sometimes crawling. The physical and mental fatigue was considerable. But here we are.",
-      
-      info_tag: "Good to know",
-      info_title: "The city where\nsapphires\nchange hands.",
-      info_p1_start: "In ",
-      info_p1_mid: "Andohanilakaka",
-      info_p1_end: ", you will cross paths with small and large sapphire merchants every day. An unforgettable day in this bustling city.",
-      info_p2_start: "In ",
-      info_p2_mid: "Ilakakabe",
-      info_p2_end: ", on Tuesdays and Thursdays, the market is in full swing: colors, crowds, a true bath of life. The closest village immersion."
+      title: "WORD OF THE LADY",
+      date: "ANDOHANILAKAKA, January 7, 2026",
+      subtitle: "ISALO SUD PROJECT",
+      greeting: "Ladies and Gentlemen and all dear visitors to Madagascar.",
+      p1: "The ISALO SUD project is a tourist site located near National Road 7 heading towards Tulear, right in the town of Andohanilakaka.",
+      p2: "ISALO SUD is located on the borders of 2 municipalities; Andohanilaka and Ilakaka be, and in 7 Fokontany (Districts), over an area of 1,450 hectares and includes 8 circuits offering many tourist attractions.",
+      goal_title: "The ISALO SUD project was created with the aim of:",
+      goal_1: "- Encouraging the local population to fully invest in the protection of the environment.",
+      goal_2: "- Providing jobs to the local population, especially young people (thousands of whom have obtained their baccalaureate since 2000 in the 2 Municipalities), as well as women and mothers who take care of their children, and all people interested in this tourism project (Guides, Hotels, Restaurants, Artisans, Car rentals, Taxi drivers, etc.).",
+      history_1: "I myself started working on this project at the end of 2010, but unfortunately, its official opening is only scheduled for 2026. This delay is due to multiple financial, material and technical reasons.",
+      history_2: "During the 15 years I managed this project, I overcame many obstacles, including financial constraints. I nevertheless did everything to make it happen. There was:",
+      obstacle_1: "- The preparation of all government documents with the Fokontany, the Municipality, all the Ministries concerned and the O.N.E (National Environment Office), as well as the Ministry of Tourism of Madagascar. An impact study was carried out in Fokontany and in all the towns involved in the project.",
+      obstacle_2: "- I visited all these places (Educs tours) in order to discover for myself the attractions and particularities that make them unique in the world. We brought photographers and videographers, trainers and young volunteers for those who would like to become Tour Guides.",
+      obstacle_3: "- We explored all possible solutions to complete this project: car rental, moto-taxis, bike-taxis, travel by cart, on foot, sometimes even crawling, and collaboration with local populations and indigenous people.",
+      obstacle_4: "- The physical and mental fatigue was considerable.",
+      conclusion_1: "Thank God, everything went safely.",
+      conclusion_2: "On March 27, 2026, the ISALO SUD tourist site will open its doors to all tourists from around the world. « WE INVITE YOU TO COME VISIT THIS EXCEPTIONAL SITE ».",
+      pdg: "La PDG",
+      ceo: "The CEO",
+      name: "Marie Jacqueline RAHAJAMALALA"
     },
     circuits: {
       tag: "Our offers",
@@ -259,8 +258,8 @@ export const translations = {
       whatsapp1: "WhatsApp 1",
       whatsapp2: "WhatsApp 2",
       website: "Email",
-      signature: "Signature",
-      pdg: "The CEO",
+      signature: "image1 signature de la pdg",
+      pdg: "Marie Jacqueline RAHAJAMALALA",
     },
     admin: {
       title: "Admin area",
@@ -277,3 +276,4 @@ export const translations = {
 };
 
 export type Translations = typeof translations.fr;
+

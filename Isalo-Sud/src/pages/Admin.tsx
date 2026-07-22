@@ -30,7 +30,11 @@ const Admin = () => {
     }
   };
 
-  if (loading) return <div className="py-32 text-center text-muted-foreground">{t.ebook.loading}</div>;
+  if (loading) return (
+    <div className="py-32 flex justify-center text-muted-foreground">
+      <div className="spinner-isalo" />
+    </div>
+  );
 
   if (user && !isAdmin) {
     return (
@@ -71,7 +75,14 @@ const Admin = () => {
             className="rounded-none"
           />
           <Button type="submit" disabled={busy} className="w-full rounded-none">
-            {busy ? t.admin.logging : t.admin.login}
+            {busy ? (
+              <div className="flex items-center gap-2 justify-center">
+                <div className="spinner-isalo-sm" />
+                <span>{t.admin.logging}</span>
+              </div>
+            ) : (
+              t.admin.login
+            )}
           </Button>
         </form>
       </div>

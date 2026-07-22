@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "@/api/client";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 import { StarRating } from "@/components/StarRating";
@@ -13,6 +14,9 @@ type Souvenir = {
   message: string;
   rating: number | null;
   photo_url: string | null;
+  has_tipped: boolean;
+  tip_phone: string | null;
+  tip_screenshot_url: string | null;
   status: "pending" | "approved" | "rejected";
   created_at: string;
 };
@@ -44,7 +48,7 @@ const AdminDashboard = () => {
   const [souvenirs, setSouvenirs] = useState<Souvenir[]>([]);
   const [guides, setGuides] = useState<Guide[]>([]);
   const [ebooks, setEbooks] = useState<Ebook[]>([]);
-  const [tab, setTab] = useState<"souvenirs" | "guides" | "ebooks">("souvenirs");
+  const [tab, setTab] = useState<"souvenirs" | "guides" | "ebooks" | "images" | "settings">("souvenirs");
 
   // Ebook upload form state
   const [ebookTitle, setEbookTitle] = useState("");
@@ -52,6 +56,11 @@ const AdminDashboard = () => {
   const [ebookFile, setEbookFile] = useState<File | null>(null);
   const [ebookCover, setEbookCover] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
+
+  // Settings state
+  const [tipPhoneTelma, setTipPhoneTelma] = useState("");
+  const [tipPhoneAirtel, setTipPhoneAirtel] = useState("");
+  const [savingSettings, setSavingSettings] = useState(false);
 
   useEffect(() => {
     if (!loading && (!user || !isAdmin)) navigate("/admin");
@@ -67,6 +76,12 @@ const AdminDashboard = () => {
       setSouvenirs(s);
       setGuides(g);
       setEbooks(e);
+      // Load settings
+      try {
+        const phones = await api.get<Record<string, string>>("/settings/tip-phones");
+        setTipPhoneTelma(phones.tip_phone_telma || "");
+        setTipPhoneAirtel(phones.tip_phone_airtel || "");
+      } catch { /* ignore */ }
     } catch (err: any) {
       toast({ title: "Erreur", description: "Impossible de charger les données", variant: "destructive" });
     }
@@ -139,8 +154,27 @@ const AdminDashboard = () => {
     }
   };
 
+  const saveSettings = async () => {
+    setSavingSettings(true);
+    try {
+      await api.put("/settings/tip-phones", {
+        tip_phone_telma: tipPhoneTelma,
+        tip_phone_airtel: tipPhoneAirtel,
+      });
+      toast({ title: "Numéros mis à jour" });
+    } catch (err: any) {
+      toast({ title: "Erreur", description: err.message, variant: "destructive" });
+    } finally {
+      setSavingSettings(false);
+    }
+  };
+
   if (loading || !isAdmin) {
-    return <div className="py-32 text-center text-muted-foreground">Chargement…</div>;
+    return (
+      <div className="py-32 flex justify-center text-muted-foreground">
+        <div className="spinner-isalo" />
+      </div>
+    );
   }
 
   const StatusBadge = ({ s }: { s: string }) => (
@@ -177,13 +211,20 @@ const AdminDashboard = () => {
         </div>
 
         <div className="flex gap-2 border-b border-border mb-8 flex-wrap">
-          {(["souvenirs", "guides", "ebooks"] as const).map((t) => {
-            const list = t === "souvenirs" ? souvenirs : t === "guides" ? guides : ebooks;
-            const count =
-              t === "ebooks"
-                ? list.length
-                : (list as { status: string }[]).filter((x) => x.status === "pending").length;
-            const labelSuffix = t === "ebooks" ? "publiés" : "en attente";
+          {(["souvenirs", "guides", "ebooks", "images", "settings"] as const).map((t) => {
+            let labelSuffix = "";
+            let count = 0;
+            if (t === "souvenirs") {
+              count = souvenirs.filter((x) => x.status === "pending").length;
+              labelSuffix = "en attente";
+            } else if (t === "guides") {
+              count = guides.filter((x) => x.status === "pending").length;
+              labelSuffix = "en attente";
+            } else if (t === "ebooks") {
+              count = ebooks.length;
+              labelSuffix = "publiés";
+            }
+            
             return (
               <button
                 key={t}
@@ -192,7 +233,7 @@ const AdminDashboard = () => {
                   tab === t ? "border-primary text-primary" : "border-transparent text-muted-foreground"
                 }`}
               >
-                {t} ({count} {labelSuffix})
+                {t === "settings" ? "Paramètres" : t} {t !== "images" && t !== "settings" && `(${count} ${labelSuffix})`}
               </button>
             );
           })}
@@ -219,6 +260,23 @@ const AdminDashboard = () => {
                   <img src={s.photo_url} alt="" className="w-full max-h-64 object-cover" />
                 )}
                 <p className="text-sm text-muted-foreground whitespace-pre-line">{s.message}</p>
+                {/* Tip info */}
+                {s.has_tipped && (
+                  <div className="border border-green-500/30 bg-green-500/5 p-4 space-y-2">
+                    <p className="text-sm font-medium text-green-600 dark:text-green-400">💰 Pourboire signalé</p>
+                    {s.tip_phone && (
+                      <p className="text-sm text-muted-foreground">Téléphone : <span className="font-mono font-bold">{s.tip_phone}</span></p>
+                    )}
+                    {s.tip_screenshot_url && (
+                      <div>
+                        <p className="text-sm text-muted-foreground mb-2">Capture d'écran :</p>
+                        <a href={s.tip_screenshot_url} target="_blank" rel="noopener noreferrer">
+                          <img src={s.tip_screenshot_url} alt="Capture pourboire" className="max-h-48 border border-border object-contain cursor-pointer hover:opacity-80 transition" />
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-2 pt-2">
                   {s.status !== "approved" && (
                     <Button size="sm" onClick={() => updateStatus("souvenirs", s.id, "approved")}>
@@ -333,7 +391,14 @@ const AdminDashboard = () => {
                 </label>
               </div>
               <Button onClick={uploadEbook} disabled={uploading} className="rounded-none">
-                {uploading ? "Téléversement…" : "Publier l'e-book"}
+                {uploading ? (
+                  <div className="flex items-center gap-2">
+                    <div className="spinner-isalo-sm" />
+                    <span>Téléversement…</span>
+                  </div>
+                ) : (
+                  "Publier l'e-book"
+                )}
               </Button>
             </div>
 
@@ -367,8 +432,129 @@ const AdminDashboard = () => {
             </div>
           </div>
         )}
+
+        {tab === "images" && (
+          <div className="space-y-6 max-w-xl pb-12">
+            <h2 className="font-display text-xl mb-4">Gestion des Images</h2>
+            <p className="text-sm text-muted-foreground mb-8">
+              Remplacez les images statiques du site. L'ancienne image sera écrasée.
+            </p>
+
+            <div className="space-y-4">
+              <h3 className="font-bold text-lg border-b pb-2">Structure (Général)</h3>
+              <ImageUploadField label="Image d'accueil (Hero)" imageKey="hero" />
+            </div>
+
+            <div className="space-y-4 pt-6">
+              <h3 className="font-bold text-lg border-b pb-2">Page Message</h3>
+              <ImageUploadField label="Photo de la PDG" imageKey="pdg" />
+              <ImageUploadField label="Signature de la PDG" imageKey="signature" />
+            </div>
+
+            <div className="space-y-4 pt-6">
+              <h3 className="font-bold text-lg border-b pb-2">Circuits</h3>
+              <ImageUploadField label="Circuit Ampandramitsivalana" imageKey="ampandramitsivalana" />
+              <ImageUploadField label="Circuit Ampasikira" imageKey="ampasikira" />
+              <ImageUploadField label="Circuit Ampasimamitaka" imageKey="ampasimamitaka" />
+              <ImageUploadField label="Circuit Idaoty" imageKey="idaoty" />
+              <ImageUploadField label="Circuit Mangatokana" imageKey="mangatokana" />
+              <ImageUploadField label="Circuit Manombobe" imageKey="manombobe" />
+              <ImageUploadField label="Circuit Mavoila" imageKey="mavoila" />
+              <ImageUploadField label="Circuit Sakavatoy" imageKey="sakavatoy" />
+            </div>
+          </div>
+        )}
+
+        {tab === "settings" && (
+          <div className="space-y-6 max-w-xl pb-12">
+            <h2 className="font-display text-xl mb-4">Paramètres</h2>
+            <div className="border border-border p-6 bg-background space-y-6">
+              <h3 className="font-bold text-lg">Numéros de réception des pourboires</h3>
+              <p className="text-sm text-muted-foreground">
+                Les visiteurs verront ces numéros lorsqu'ils voudront envoyer un pourboire par Mobile Money.
+              </p>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm text-muted-foreground mb-1">Telma (MVola)</label>
+                  <Input
+                    type="tel"
+                    value={tipPhoneTelma}
+                    onChange={(e) => setTipPhoneTelma(e.target.value)}
+                    placeholder="Ex: 0386357173"
+                    className="rounded-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm text-muted-foreground mb-1">Airtel Money</label>
+                  <Input
+                    type="tel"
+                    value={tipPhoneAirtel}
+                    onChange={(e) => setTipPhoneAirtel(e.target.value)}
+                    placeholder="Ex: 0333251988"
+                    className="rounded-none"
+                  />
+                </div>
+                <Button onClick={saveSettings} disabled={savingSettings} className="rounded-none min-w-[150px]">
+                  {savingSettings ? (
+                    <div className="flex items-center gap-2">
+                      <div className="spinner-isalo-sm" />
+                      <span>Enregistrement...</span>
+                    </div>
+                  ) : (
+                    "Enregistrer les numéros"
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
+  );
+};
+
+const ImageUploadField = ({ label, imageKey }: { label: string; imageKey: string }) => {
+  const [file, setFile] = useState<File | null>(null);
+  const [uploading, setUploading] = useState(false);
+
+  const handleUpload = async () => {
+    if (!file) return;
+    setUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("image", file);
+      await api.post(`/admin/upload-image/${imageKey}`, formData);
+      toast({ title: "Image mise à jour", description: "Le site affichera la nouvelle image." });
+      setFile(null);
+      // Optional: force reload to see the image or clear cache
+      setTimeout(() => window.location.reload(), 1500);
+    } catch (err: any) {
+      toast({ title: "Erreur", description: err.message, variant: "destructive" });
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <div className="border border-border p-6 bg-background space-y-4">
+      <h3 className="font-display text-lg">{label}</h3>
+      <input
+        type="file"
+        accept="image/*"
+        onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+        className="block w-full text-sm text-muted-foreground file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
+      />
+      <Button onClick={handleUpload} disabled={!file || uploading} size="sm" className="min-w-[150px]">
+        {uploading ? (
+          <div className="flex items-center gap-2">
+            <div className="spinner-isalo-sm" />
+            <span>Envoi...</span>
+          </div>
+        ) : (
+          "Remplacer l'image"
+        )}
+      </Button>
+    </div>
   );
 };
 

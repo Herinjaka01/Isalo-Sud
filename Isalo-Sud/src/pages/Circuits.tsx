@@ -33,7 +33,8 @@ const Circuits = () => {
             >
               <div className="aspect-[4/5] overflow-hidden">
                 <img
-                  src={c.img}
+                  src={`/api/images/${c.imageKey}?t=${Date.now()}`}
+                  onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = c.img; }}
                   alt={c.name}
                   loading="lazy"
                   width={1280}
@@ -58,7 +59,8 @@ const Circuits = () => {
             <div className="grid md:grid-cols-2">
               <div className="relative">
                 <img
-                  src={selected.img}
+                  src={`/api/images/${selected.imageKey}?t=${Date.now()}`}
+                  onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = selected.img; }}
                   alt={selected.name}
                   className="w-full h-64 md:h-full object-cover"
                 />

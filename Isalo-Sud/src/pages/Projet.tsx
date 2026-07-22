@@ -1,69 +1,73 @@
-import villageImg from "@/assets/andohanilakaka.webp";
+import pdgImg from "@/assets/message/Image2.jpg";
+import signatureImg from "@/assets/message/Image1.png";
 import { useLang } from "@/contexts/LanguageContext";
 
 const Projet = () => {
   const { t } = useLang();
   return (
-    <>
-    <section className="py-24 md:py-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-20">
-        <div className="lg:col-span-5">
-          <p className="text-xs uppercase tracking-[0.3em] text-primary mb-6">{t.project.hero_tag}</p>
-          <h1 className="font-display text-4xl md:text-5xl leading-tight text-balance whitespace-pre-line">
-            {t.project.hero_title.split("\n")[0]}<br />
-            <em className="italic font-light">{t.project.hero_title.split("\n")[1]}</em><br />
-            {t.project.hero_title.split("\n")[2]}
-          </h1>
-          <div className="mt-8 inline-block">
-            <div className="font-display text-lg">{t.project.pdg_title}</div>
-            <div className="text-sm text-muted-foreground">{t.project.pdg_date}</div>
+    <div className="min-h-screen bg-[#00173A] text-white">
+      <div className="flex flex-col-reverse lg:flex-row relative">
+        {/* TEXT CONTENT */}
+        <div className="lg:w-[60%] p-6 md:p-12 lg:p-20 z-10 flex flex-col justify-center space-y-4">
+          <h1 className="font-display text-xl tracking-wider uppercase">{t.project.title}</h1>
+          <p className="text-sm opacity-90">{t.project.date}</p>
+          <h2 className="font-display text-lg mt-2">{t.project.subtitle}</h2>
+          
+          <p className="mt-4">{t.project.greeting}</p>
+          
+          <p>{t.project.p1}</p>
+          <p>{t.project.p2}</p>
+          
+          <p>{t.project.goal_title}</p>
+          <p>{t.project.goal_1}</p>
+          <p>{t.project.goal_2}</p>
+          
+          <p>{t.project.history_1}</p>
+          <p>{t.project.history_2}</p>
+          
+          <p>{t.project.obstacle_1}</p>
+          <p>{t.project.obstacle_2}</p>
+          <p>{t.project.obstacle_3}</p>
+          <p>{t.project.obstacle_4}</p>
+          
+          <p>{t.project.conclusion_1}</p>
+          <p className="font-bold">{t.project.conclusion_2}</p>
+        </div>
+        
+        {/* IMAGE & SIGNATURE CONTAINER (Adapts automatically to Mobile/Desktop) */}
+        <div className="w-full lg:w-[40%] relative min-h-[60vh] lg:min-h-screen">
+          <div className="lg:sticky lg:top-0 lg:h-screen w-full h-full flex flex-col">
+            <img 
+              src={`/api/images/pdg?t=${Date.now()}`}
+              onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = pdgImg; }}
+              alt={t.project.pdg} 
+              className="absolute inset-0 w-full h-full object-cover lg:object-top"
+            />
+            {/* Gradient overlay to blend with left text section (Desktop only) */}
+            <div className="hidden lg:block absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#00173A] to-transparent"></div>
+            
+            {/* Dark gradient for mobile readability */}
+            <div className="lg:hidden absolute inset-0 bg-gradient-to-t from-[#00173A] via-transparent to-transparent"></div>
+            
+            {/* Signature Box positioned over the image */}
+            <div className="relative mt-auto p-8 pt-64 lg:pt-8 flex flex-col items-center bg-gradient-to-t from-[#00173A] via-[#00173A]/80 lg:via-[#00173A]/50 to-transparent">
+              <div className="text-3xl font-display mb-4 drop-shadow-md text-center w-full">
+                {t.project.pdg}
+              </div>
+              <img 
+                src={`/api/images/signature?t=${Date.now()}`}
+                onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = signatureImg; }}
+                alt="Signature" 
+                className="h-24 lg:h-32 object-contain mb-4 invert" 
+              />
+              <div className="text-xl lg:text-2xl font-display drop-shadow-md text-center">
+                {t.project.name}
+              </div>
+            </div>
           </div>
         </div>
-        <div className="lg:col-span-7 space-y-6 text-lg leading-relaxed text-muted-foreground">
-          <p>
-            {t.project.p1_start}<span className="text-foreground font-medium">{t.project.p1_mid}</span>{t.project.p1_end}
-          </p>
-          <p>
-            {t.project.p2_start}<span className="text-foreground">{t.project.p2_mid}</span>{t.project.p2_end}
-          </p>
-          <p>
-            {t.project.p3}
-          </p>
-        </div>
       </div>
-    </section>
-
-    <section className="py-24 md:py-32 relative overflow-hidden bg-sand/30">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
-        <div className="order-2 lg:order-1">
-          <p className="text-xs uppercase tracking-[0.3em] text-primary mb-6">{t.project.info_tag}</p>
-          <h2 className="font-display text-4xl md:text-5xl leading-tight text-balance mb-8 whitespace-pre-line">
-            {t.project.info_title.split("\n")[0]}<br />
-            <em className="italic font-light">{t.project.info_title.split("\n")[1]}</em><br />
-            {t.project.info_title.split("\n")[2]}
-          </h2>
-          <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
-            <p>
-              {t.project.info_p1_start}<span className="text-foreground font-medium">{t.project.info_p1_mid}</span>{t.project.info_p1_end}
-            </p>
-            <p>
-              {t.project.info_p2_start}<span className="text-foreground font-medium">{t.project.info_p2_mid}</span>{t.project.info_p2_end}
-            </p>
-          </div>
-        </div>
-        <div className="order-1 lg:order-2">
-          <img
-            src={villageImg}
-            alt="Marché coloré dans la commune d'Ilakakabe"
-            loading="lazy"
-            width={1280}
-            height={1280}
-            className="w-full aspect-square object-cover"
-          />
-        </div>
-      </div>
-    </section>
-  </>
+    </div>
   );
 };
 

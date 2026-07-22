@@ -38,6 +38,8 @@ const souvenirSchema = z.object({
   origin: z.string().max(80).optional().default(""),
   message: z.string().min(1).max(800),
   rating: z.coerce.number().int().min(0).max(5).optional().default(0),
+  has_tipped: z.string().optional().transform(v => v === "true"),
+  tip_phone: z.string().max(30).optional().default(""),
 });
 
 /**
@@ -74,9 +76,9 @@ router.get("/all", requireAuth, requireAdmin, async (_req, res) => {
 
 /**
  * POST /api/souvenirs
- * Public: submit a new souvenir (with optional photo)
+ * Public: submit a new souvenir (with optional photo and tip screenshot)
  */
-router.post("/", upload.single("photo"), async (req, res) => {
+router.post("/", upload.fields([{ name: "photo", maxCount: 1 }, { name: "tip_screenshot", maxCount: 1 }]), async (req, res) => {
   try {
     const parsed = souvenirSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -84,14 +86,16 @@ router.post("/", upload.single("photo"), async (req, res) => {
       return;
     }
 
-    const { name, origin, message, rating } = parsed.data;
-    const photoUrl = req.file ? `/uploads/souvenirs/${req.file.filename}` : null;
+    const { name, origin, message, rating, has_tipped, tip_phone } = parsed.data;
+    const files = req.files as { [fieldname: string]: Express.Multer.File[] } | undefined;
+    const photoUrl = files?.photo?.[0] ? `/uploads/souvenirs/${files.photo[0].filename}` : null;
+    const tipScreenshotUrl = files?.tip_screenshot?.[0] ? `/uploads/souvenirs/${files.tip_screenshot[0].filename}` : null;
 
     const result = await query(
-      `INSERT INTO souvenirs (name, origin, message, rating, photo_url)
-       VALUES ($1, $2, $3, $4, $5)
+      `INSERT INTO souvenirs (name, origin, message, rating, photo_url, has_tipped, tip_phone, tip_screenshot_url)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
        RETURNING *`,
-      [name, origin || null, message, rating || null, photoUrl]
+      [name, origin || null, message, rating || null, photoUrl, has_tipped, tip_phone || null, tipScreenshotUrl]
     );
 
     res.status(201).json(result.rows[0]);

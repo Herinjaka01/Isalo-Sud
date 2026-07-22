@@ -9,7 +9,8 @@ const Index = () => {
     <>
       <section id="top" className="relative h-[calc(100vh-4rem)] min-h-[640px] w-full overflow-hidden">
         <img
-          src={heroImg}
+          src={`/api/images/hero?t=${Date.now()}`}
+          onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = heroImg; }}
           alt="Canyons de l'Isalo Sud à Madagascar au coucher du soleil"
           className="absolute inset-0 w-full h-full object-cover"
           loading="lazy" 
