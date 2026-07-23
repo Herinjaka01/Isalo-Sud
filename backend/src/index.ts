@@ -1,7 +1,12 @@
 import express from "express";
 import cors from "cors";
 import path from "path";
+import { fileURLToPath } from "url";
 import dotenv from "dotenv";
+
+// Setup __dirname for ES Modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 dotenv.config();
 
@@ -52,9 +57,24 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });
 });
 
+// Serve Frontend in Production
+// We resolve the path assuming the backend runs next to Isalo-Sud folder
+const frontendDistPath = path.resolve(__dirname, "../../Isalo-Sud/dist");
+if (fs.existsSync(frontendDistPath)) {
+  app.use(express.static(frontendDistPath));
+
+  // Catch-all route to serve React's index.html for client-side routing (fixes 404 on refresh)
+  app.get("*", (req, res) => {
+    res.sendFile(path.join(frontendDistPath, "index.html"));
+  });
+}
+
 // Start server
 app.listen(PORT, () => {
   console.log(`🚀 Isalo Sud Backend running on http://localhost:${PORT}`);
   console.log(`📁 Uploads served from /uploads`);
   console.log(`🔗 API available at http://localhost:${PORT}/api`);
+  if (fs.existsSync(frontendDistPath)) {
+    console.log(`🌐 Serving frontend from ${frontendDistPath}`);
+  }
 });

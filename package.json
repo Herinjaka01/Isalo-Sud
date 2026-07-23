@@ -1,0 +1,10 @@
+{
+  "name": "isalo-sud-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install": "npm install --prefix backend && npm install --prefix Isalo-Sud",
+    "build": "npm run build --prefix Isalo-Sud && npm run build --prefix backend",
+    "start": "npm start --prefix backend"
+  }
+}

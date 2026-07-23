@@ -1,4 +1,4 @@
-const API_BASE = "/api";
+const API_BASE = import.meta.env.VITE_API_BASE || "/api";
 
 /**
  * Centralized API client for the Isalo Sud backend.
@@ -56,6 +56,12 @@ export const api = {
     request<T>(endpoint, {
       method: "POST",
       body: body instanceof FormData ? body : JSON.stringify(body),
+    }),
+
+  put: <T = unknown>(endpoint: string, body?: unknown) =>
+    request<T>(endpoint, {
+      method: "PUT",
+      body: JSON.stringify(body),
     }),
 
   patch: <T = unknown>(endpoint: string, body?: unknown) =>
