@@ -217,16 +217,18 @@ h1, h2, h3, h4, h5 {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 3.5px solid #192A4B;
-  border-top-color: #B17837;
+  background: conic-gradient(from 0deg, transparent 0%, #B17837 100%);
   animation: isalo-spin 0.8s linear infinite;
+  -webkit-mask: radial-gradient(transparent 55%, #000 56%);
+  mask: radial-gradient(transparent 55%, #000 56%);
 }
 
 .spinner-isalo-sm {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  border: 2.5px solid #192A4B;
-  border-top-color: #B17837;
+  background: conic-gradient(from 0deg, transparent 0%, #B17837 100%);
   animation: isalo-spin 0.8s linear infinite;
+  -webkit-mask: radial-gradient(transparent 55%, #000 56%);
+  mask: radial-gradient(transparent 55%, #000 56%);
 }

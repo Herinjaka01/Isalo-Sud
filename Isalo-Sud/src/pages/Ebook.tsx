@@ -65,6 +65,8 @@ const Ebook = () => {
                     <img
                       src={e.cover_url}
                       alt={e.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                     />
                   ) : (

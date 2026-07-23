@@ -6,7 +6,7 @@ const Projet = () => {
   const { t } = useLang();
   return (
     <div className="min-h-screen bg-[#00173A] text-white">
-      <div className="flex flex-col-reverse lg:flex-row relative">
+      <div className="flex flex-col lg:flex-row relative">
         {/* TEXT CONTENT */}
         <div className="lg:w-[60%] p-6 md:p-12 lg:p-20 z-10 flex flex-col justify-center space-y-4">
           <h1 className="font-display text-xl tracking-wider uppercase">{t.project.title}</h1>
@@ -41,6 +41,8 @@ const Projet = () => {
               src={`/api/images/pdg?t=${Date.now()}`}
               onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = pdgImg; }}
               alt={t.project.pdg} 
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover lg:object-top"
             />
             {/* Gradient overlay to blend with left text section (Desktop only) */}
@@ -58,6 +60,8 @@ const Projet = () => {
                 src={`/api/images/signature?t=${Date.now()}`}
                 onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = signatureImg; }}
                 alt="Signature" 
+                loading="lazy"
+                decoding="async"
                 className="h-24 lg:h-32 object-contain mb-4 invert" 
               />
               <div className="text-xl lg:text-2xl font-display drop-shadow-md text-center">

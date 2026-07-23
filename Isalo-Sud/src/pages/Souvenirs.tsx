@@ -246,12 +246,13 @@ const Souvenirs = () => {
           {items.map((s) => (
             <article key={s.id} className="border border-border bg-background overflow-hidden">
               {s.photo_url && (
-                <img
-                  src={s.photo_url}
-                  alt={`Souvenir de ${s.name}`}
-                  className="w-full aspect-[4/3] object-cover"
-                  loading="lazy"
-                />
+                  <img
+                    src={s.photo_url}
+                    alt={`Souvenir de ${s.name}`}
+                    className="w-full aspect-[4/3] object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
               )}
               <div className="p-6">
                 <div className="flex items-baseline justify-between gap-4 mb-3">

@@ -257,7 +257,7 @@ const AdminDashboard = () => {
                 </div>
                 {s.rating && <StarRating value={s.rating} readOnly size={16} />}
                 {s.photo_url && (
-                  <img src={s.photo_url} alt="" className="w-full max-h-64 object-cover" />
+                  <img src={s.photo_url} alt="" loading="lazy" decoding="async" className="w-full max-h-64 object-cover" />
                 )}
                 <p className="text-sm text-muted-foreground whitespace-pre-line">{s.message}</p>
                 {/* Tip info */}
@@ -271,7 +271,7 @@ const AdminDashboard = () => {
                       <div>
                         <p className="text-sm text-muted-foreground mb-2">Capture d'écran :</p>
                         <a href={s.tip_screenshot_url} target="_blank" rel="noopener noreferrer">
-                          <img src={s.tip_screenshot_url} alt="Capture pourboire" className="max-h-48 border border-border object-contain cursor-pointer hover:opacity-80 transition" />
+                          <img src={s.tip_screenshot_url} alt="Capture pourboire" loading="lazy" decoding="async" className="max-h-48 border border-border object-contain cursor-pointer hover:opacity-80 transition" />
                         </a>
                       </div>
                     )}
@@ -409,7 +409,7 @@ const AdminDashboard = () => {
               {ebooks.map((e) => (
                 <article key={e.id} className="border border-border bg-background flex flex-col">
                   {e.cover_url && (
-                    <img src={e.cover_url} alt={e.title} className="aspect-[3/4] object-cover" />
+                    <img src={e.cover_url} alt={e.title} loading="lazy" decoding="async" className="aspect-[3/4] object-cover" />
                   )}
                   <div className="p-4 space-y-2 flex-1 flex flex-col">
                     <h3 className="font-display text-lg">{e.title}</h3>

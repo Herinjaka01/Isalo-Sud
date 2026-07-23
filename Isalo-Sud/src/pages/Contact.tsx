@@ -55,6 +55,8 @@ const Contact = () => {
         <img
           src={signatureImg}
           alt="Signature de la PDG"
+          loading="lazy"
+          decoding="async"
           className="h-16 md:h-20 w-auto object-contain invert opacity-80 group-hover:opacity-100 transition"
         />
         <span className="font-display text-sm text-primary-foreground/60 group-hover:text-ochre transition whitespace-nowrap">
