@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 // import { Button } from "@/components/ui/button";
 import logoImg from "@/assets/logo.webp";
 import { useLang } from "@/contexts/LanguageContext";
@@ -52,6 +53,9 @@ const SiteLayout = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <Helmet>
+        <link rel="canonical" href={`https://isalo-sud-madagascar.up.railway.app${pathname === '/' ? '' : pathname}`} />
+      </Helmet>
       {/* ── Header ── */}
       <header
         className={cn(
