@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { api } from "@/api/client";
 import { useLang } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,32 @@ const formatSize = (bytes: number | null) => {
   if (!bytes) return "";
   const mb = bytes / (1024 * 1024);
   return mb < 1 ? `${(bytes / 1024).toFixed(0)} Ko` : `${mb.toFixed(1)} Mo`;
+};
+
+const EbookImage = ({ src, alt }: { src: string, alt: string }) => {
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (imgRef.current?.complete) {
+      setLoaded(true);
+    }
+  }, []);
+
+  return (
+    <>
+      {!loaded && <div className="absolute inset-0 bg-muted/20 animate-pulse"></div>}
+      <img
+        ref={imgRef}
+        src={src}
+        onLoad={() => setLoaded(true)}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className={`absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-700 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+      />
+    </>
+  );
 };
 
 const Ebook = () => {
@@ -48,7 +74,24 @@ const Ebook = () => {
         </div>
 
         {loading ? (
-          <p className="text-muted-foreground">{t.ebook.loading}</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="border border-border bg-card flex flex-col overflow-hidden animate-pulse">
+                <div className="aspect-[3/4] bg-muted/50"></div>
+                <div className="p-6 flex-1 flex flex-col gap-4">
+                  <div className="h-6 bg-muted/50 rounded-sm w-3/4"></div>
+                  <div className="space-y-2">
+                    <div className="h-4 bg-muted/50 rounded-sm w-full"></div>
+                    <div className="h-4 bg-muted/50 rounded-sm w-5/6"></div>
+                  </div>
+                  <div className="flex items-center justify-between pt-4 mt-auto border-t border-border">
+                    <div className="h-3 bg-muted/50 rounded-sm w-12"></div>
+                    <div className="h-8 bg-muted/50 rounded-sm w-24"></div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         ) : ebooks.length === 0 ? (
           <div className="border border-dashed border-border p-12 text-center text-muted-foreground">
             {t.ebook.empty}
@@ -60,15 +103,9 @@ const Ebook = () => {
                 key={e.id}
                 className="group border border-border bg-card flex flex-col overflow-hidden hover:shadow-[var(--shadow-editorial)] transition-shadow"
               >
-                <div className="aspect-[3/4] bg-muted overflow-hidden">
+                <div className="aspect-[3/4] bg-muted overflow-hidden relative">
                   {e.cover_url ? (
-                    <img
-                      src={e.cover_url}
-                      alt={e.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                    />
+                    <EbookImage src={e.cover_url} alt={e.title} />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/20 to-ochre/20">
                       <span className="font-display text-4xl text-primary/40">PDF</span>

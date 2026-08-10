@@ -1,7 +1,35 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { circuits, type Circuit } from "@/data/circuits";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { useLang } from "@/contexts/LanguageContext";
+
+const CircuitImage = ({ src, fallbackSrc, alt, className }: { src: string, fallbackSrc: string, alt: string, className?: string }) => {
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+  
+  useEffect(() => {
+    if (imgRef.current?.complete) {
+      setLoaded(true);
+    }
+  }, []);
+
+  return (
+    <>
+      {!loaded && <div className="absolute inset-0 bg-muted/20 animate-pulse"></div>}
+      <img
+        ref={imgRef}
+        src={src}
+        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackSrc; setLoaded(true); }}
+        onLoad={() => setLoaded(true)}
+        alt={alt}
+        loading="lazy"
+        width={1280}
+        height={1280}
+        className={`${className} transition-opacity duration-700 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+      />
+    </>
+  );
+};
 
 const Circuits = () => {
   const { t } = useLang();
@@ -31,14 +59,11 @@ const Circuits = () => {
               onClick={() => setSelected(c)}
               className="group relative overflow-hidden bg-canyon-deep/40 border border-primary-foreground/10 hover:border-ochre/60 transition-all duration-500 text-left"
             >
-              <div className="aspect-[4/5] overflow-hidden">
-                <img
+              <div className="aspect-[4/5] overflow-hidden relative">
+                <CircuitImage
                   src={`/api/images/${c.imageKey}?t=${Date.now()}`}
-                  onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = c.img; }}
+                  fallbackSrc={c.img}
                   alt={c.name}
-                  loading="lazy"
-                  width={1280}
-                  height={1280}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>

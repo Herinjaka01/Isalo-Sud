@@ -1,9 +1,18 @@
 import pdgImg from "@/assets/message/Image2.jpg";
 import signatureImg from "@/assets/message/Image1.png";
 import { useLang } from "@/contexts/LanguageContext";
+import { useState, useEffect, useRef } from "react";
 
 const Projet = () => {
   const { t } = useLang();
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (imgRef.current?.complete) {
+      setImgLoaded(true);
+    }
+  }, []);
   return (
     <div className="min-h-screen bg-[#00173A] text-white">
       <div className="flex flex-col lg:flex-row relative">
@@ -37,13 +46,22 @@ const Projet = () => {
         {/* IMAGE & SIGNATURE CONTAINER (Adapts automatically to Mobile/Desktop) */}
         <div className="w-full lg:w-[40%] relative min-h-[60vh] lg:min-h-screen">
           <div className="lg:sticky lg:top-0 lg:h-screen w-full h-full flex flex-col">
+            {!imgLoaded && (
+              <div className="absolute inset-0 z-10 bg-muted/20 animate-pulse"></div>
+            )}
             <img 
+              ref={imgRef}
               src={`/api/images/pdg?t=${Date.now()}`}
-              onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = pdgImg; }}
+              onLoad={() => setImgLoaded(true)}
+              onError={(e) => { 
+                e.currentTarget.onerror = null; 
+                e.currentTarget.src = pdgImg; 
+                setImgLoaded(true);
+              }}
               alt={t.project.pdg} 
-              loading="lazy"
+              loading="eager"
               decoding="async"
-              className="absolute inset-0 w-full h-full object-cover lg:object-top"
+              className={`absolute inset-0 w-full h-full object-cover lg:object-top transition-opacity duration-1000 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
             />
             {/* Gradient overlay to blend with left text section (Desktop only) */}
             <div className="hidden lg:block absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#00173A] to-transparent"></div>

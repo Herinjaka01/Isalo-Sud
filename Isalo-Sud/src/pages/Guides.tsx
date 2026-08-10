@@ -19,6 +19,7 @@ type Guide = {
 const Guides = () => {
   const { t } = useLang();
   const [items, setItems] = useState<Guide[]>([]);
+  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({ name: "", specialty: "", languages: "", phone: "", bio: "" });
   const [busy, setBusy] = useState(false);
 
@@ -28,6 +29,8 @@ const Guides = () => {
       setItems(data);
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -97,33 +100,54 @@ const Guides = () => {
         </form>
 
         <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {items.length === 0 && (
+          {loading ? (
+            <>
+              {[1, 2, 3].map((i) => (
+                <article key={i} className="border border-border bg-background p-6 flex flex-col animate-pulse">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-14 h-14 bg-muted/50 shrink-0"></div>
+                    <div className="w-full">
+                      <div className="h-5 bg-muted/50 rounded-sm w-3/4 mb-2"></div>
+                      <div className="h-3 bg-muted/50 rounded-sm w-1/2"></div>
+                    </div>
+                  </div>
+                  <div className="h-4 bg-muted/50 rounded-sm w-full mb-2"></div>
+                  <div className="h-4 bg-muted/50 rounded-sm w-5/6 mb-4"></div>
+                  <div className="space-y-2 mt-auto">
+                    <div className="h-3 bg-muted/50 rounded-sm w-full"></div>
+                    <div className="h-3 bg-muted/50 rounded-sm w-4/5"></div>
+                  </div>
+                </article>
+              ))}
+            </>
+          ) : items.length === 0 ? (
             <p className="text-muted-foreground italic sm:col-span-2 lg:col-span-3">{t.guides.empty}</p>
+          ) : (
+            items.map((g) => (
+              <article key={g.id} className="border border-border bg-background p-6 flex flex-col">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-14 h-14 bg-primary text-primary-foreground font-display text-xl flex items-center justify-center">
+                    {initials(g.name)}
+                  </div>
+                  <div>
+                    <div className="font-display text-xl leading-tight">{g.name}</div>
+                    <div className="text-xs uppercase tracking-widest text-primary">{g.specialty}</div>
+                  </div>
+                </div>
+                {g.languages && (
+                  <div className="text-sm text-muted-foreground mb-1">
+                    <span className="text-foreground font-medium">{t.guides.lang_label}</span> {g.languages}
+                  </div>
+                )}
+                {g.phone && (
+                  <div className="text-sm text-muted-foreground mb-3">
+                    <span className="text-foreground font-medium">{t.guides.contact_label}</span> {g.phone}
+                  </div>
+                )}
+                {g.bio && <p className="text-sm text-muted-foreground leading-relaxed mt-2">{g.bio}</p>}
+              </article>
+            ))
           )}
-          {items.map((g) => (
-            <article key={g.id} className="border border-border bg-background p-6 flex flex-col">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-14 h-14 bg-primary text-primary-foreground font-display text-xl flex items-center justify-center">
-                  {initials(g.name)}
-                </div>
-                <div>
-                  <div className="font-display text-xl leading-tight">{g.name}</div>
-                  <div className="text-xs uppercase tracking-widest text-primary">{g.specialty}</div>
-                </div>
-              </div>
-              {g.languages && (
-                <div className="text-sm text-muted-foreground mb-1">
-                  <span className="text-foreground font-medium">{t.guides.lang_label}</span> {g.languages}
-                </div>
-              )}
-              {g.phone && (
-                <div className="text-sm text-muted-foreground mb-3">
-                  <span className="text-foreground font-medium">{t.guides.contact_label}</span> {g.phone}
-                </div>
-              )}
-              {g.bio && <p className="text-sm text-muted-foreground leading-relaxed mt-2">{g.bio}</p>}
-            </article>
-          ))}
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, useRef, type FormEvent } from "react";
 import { api } from "@/api/client";
 import { useLang } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
@@ -23,9 +23,36 @@ type TipPhones = {
   tip_phone_airtel: string;
 };
 
+const SouvenirImage = ({ src, alt }: { src: string, alt: string }) => {
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (imgRef.current?.complete) {
+      setLoaded(true);
+    }
+  }, []);
+
+  return (
+    <div className="relative w-full aspect-[4/3]">
+      {!loaded && <div className="absolute inset-0 bg-muted/20 animate-pulse"></div>}
+      <img
+        ref={imgRef}
+        src={src}
+        onLoad={() => setLoaded(true)}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+      />
+    </div>
+  );
+};
+
 const Souvenirs = () => {
   const { t } = useLang();
   const [items, setItems] = useState<Souvenir[]>([]);
+  const [loading, setLoading] = useState(true);
   const [name, setName] = useState("");
   const [origin, setOrigin] = useState("");
   const [message, setMessage] = useState("");
@@ -45,6 +72,8 @@ const Souvenirs = () => {
       setItems(data);
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -238,52 +267,72 @@ const Souvenirs = () => {
         </form>
 
         <div className="mt-16 grid md:grid-cols-2 gap-6">
-          {items.length === 0 && (
+          {loading ? (
+            <>
+              {[1, 2, 3, 4].map((i) => (
+                <article key={i} className="border border-border bg-background overflow-hidden animate-pulse">
+                  <div className="w-full aspect-[4/3] bg-muted/50"></div>
+                  <div className="p-6">
+                    <div className="flex items-baseline justify-between gap-4 mb-3">
+                      <div className="w-1/2">
+                        <div className="h-6 bg-muted/50 rounded-sm w-3/4 mb-2"></div>
+                        <div className="h-3 bg-muted/50 rounded-sm w-1/2"></div>
+                      </div>
+                      <div className="h-3 bg-muted/50 rounded-sm w-16 shrink-0"></div>
+                    </div>
+                    <div className="mb-3 h-4 bg-muted/50 rounded-sm w-24"></div>
+                    <div className="space-y-2 mb-4">
+                      <div className="h-4 bg-muted/50 rounded-sm w-full"></div>
+                      <div className="h-4 bg-muted/50 rounded-sm w-5/6"></div>
+                    </div>
+                    <div className="mt-4 pt-4 border-t border-border">
+                      <div className="h-4 bg-muted/50 rounded-sm w-3/4"></div>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </>
+          ) : items.length === 0 ? (
             <p className="text-muted-foreground italic md:col-span-2">
               {t.souvenirs.empty}
             </p>
-          )}
-          {items.map((s) => (
-            <article key={s.id} className="border border-border bg-background overflow-hidden">
-              {s.photo_url && (
-                  <img
-                    src={s.photo_url}
-                    alt={`Souvenir de ${s.name}`}
-                    className="w-full aspect-[4/3] object-cover"
-                    loading="lazy"
-                    decoding="async"
-                  />
-              )}
-              <div className="p-6">
-                <div className="flex items-baseline justify-between gap-4 mb-3">
-                  <div>
-                    <div className="font-display text-xl">{s.name}</div>
-                    {s.origin && (
-                      <div className="text-xs uppercase tracking-widest text-muted-foreground">
-                        {s.origin}
-                      </div>
-                    )}
-                  </div>
-                  <time className="text-xs text-muted-foreground shrink-0">
-                    {new Date(s.created_at).toLocaleDateString("fr-FR")}
-                  </time>
-                </div>
-                {s.rating && (
-                  <div className="mb-3">
-                    <StarRating value={s.rating} readOnly size={16} />
-                  </div>
+          ) : (
+            items.map((s) => (
+              <article key={s.id} className="border border-border bg-background overflow-hidden">
+                {s.photo_url && (
+                    <SouvenirImage src={s.photo_url} alt={`Souvenir de ${s.name}`} />
                 )}
-                <p className="text-muted-foreground leading-relaxed whitespace-pre-line mb-4">
-                  {s.message}
-                </p>
-                <div className={`text-sm mt-4 pt-4 border-t border-border ${s.has_tipped ? 'text-green-600 dark:text-green-400 font-medium' : 'text-muted-foreground italic'}`}>
-                  {s.has_tipped
-                    ? `${s.name}, Merci pour votre visite et Merci beaucoup pour le pourboire !`
-                    : `${s.name}, Merci pour votre visite !`}
+                <div className="p-6">
+                  <div className="flex items-baseline justify-between gap-4 mb-3">
+                    <div>
+                      <div className="font-display text-xl">{s.name}</div>
+                      {s.origin && (
+                        <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                          {s.origin}
+                        </div>
+                      )}
+                    </div>
+                    <time className="text-xs text-muted-foreground shrink-0">
+                      {new Date(s.created_at).toLocaleDateString("fr-FR")}
+                    </time>
+                  </div>
+                  {s.rating && (
+                    <div className="mb-3">
+                      <StarRating value={s.rating} readOnly size={16} />
+                    </div>
+                  )}
+                  <p className="text-muted-foreground leading-relaxed whitespace-pre-line mb-4">
+                    {s.message}
+                  </p>
+                  <div className={`text-sm mt-4 pt-4 border-t border-border ${s.has_tipped ? 'text-green-600 dark:text-green-400 font-medium' : 'text-muted-foreground italic'}`}>
+                    {s.has_tipped
+                      ? `${s.name}, Merci pour votre visite et Merci beaucoup pour le pourboire !`
+                      : `${s.name}, Merci pour votre visite !`}
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))
+          )}
         </div>
       </div>
     </section>
