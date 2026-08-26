@@ -1,18 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="google-site-verification" content="h9TSuDV0UII7Zu8hRQJZOzUnyz8u7qUurwU36GJZffI" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Isalo-Sud</title>
+
+    <!-- SEO Principal -->
+    <title>Isalo Sud Madagascar – Tourisme, Randonnée & Voyage</title>
+    <meta name="description" content="Découvrez le parc national de l'Isalo au sud de Madagascar. Randonnées, paysages uniques, hébergements et circuits touristiques dans la région Isalo Sud." />
+    <meta name="keywords" content="Isalo sud, Isalo Madagascar, parc Isalo, tourisme Madagascar, randonnée Isalo, voyage sud Madagascar" />
+    <meta name="author" content="Isalo Sud" />
+    <link rel="canonical" href="https://isalo-sud-madagascar.up.railway.app/" />
+
+    <!-- Open Graph (partage réseaux sociaux) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Isalo Sud Madagascar – Tourisme & Voyage" />
+    <meta property="og:description" content="Découvrez le parc national de l'Isalo au sud de Madagascar. Randonnées, paysages uniques et circuits touristiques." />
+    <meta property="og:url" content="https://isalo-sud-madagascar.up.railway.app/" />
+    <meta property="og:locale" content="fr_FR" />
+
+    <!-- Style loader -->
     <style>
       #global-loader {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
         background-color: #001439;
         z-index: 999999;
         display: flex;
@@ -20,28 +33,20 @@
         align-items: center;
         transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
       }
-      #global-loader.loaded {
-        opacity: 0;
-        visibility: hidden;
-      }
+      #global-loader.loaded { opacity: 0; visibility: hidden; }
       .loader-spinner {
-        width: 60px;
-        height: 60px;
+        width: 60px; height: 60px;
         border-radius: 50%;
         background: conic-gradient(from 0deg, transparent 0%, #AB6B23 100%);
         animation: global-spin 1s linear infinite;
         -webkit-mask: radial-gradient(transparent 55%, #000 56%);
         mask: radial-gradient(transparent 55%, #000 56%);
       }
-      @keyframes global-spin {
-        to { transform: rotate(360deg); }
-      }
+      @keyframes global-spin { to { transform: rotate(360deg); } }
     </style>
   </head>
   <body>
-    <div id="global-loader">
-      <div class="loader-spinner"></div>
-    </div>
+    <div id="global-loader"><div class="loader-spinner"></div></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
